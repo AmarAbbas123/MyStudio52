@@ -11,7 +11,7 @@ export default function HeroBanner() {
             <div className="responsive-image hero-banner-image">
               <img
                 src={SITE_INFO.heroImageUrl}
-                alt="Expert Custom Framing Services"
+                alt="Framing and Protecting your Treasured Artwork & Memories"
                 loading="eager"
                 fetchPriority="high"
               />
@@ -22,21 +22,23 @@ export default function HeroBanner() {
                 <div className="hero-eyebrow-row">
                   <span className="hero-line" />
                   <div className="hero-eyebrow site-section-item-input">
-                    Based in Newcastle Upon Tyne
+                    Based in Arbroath · 12 Princes St
                   </div>
                 </div>
 
                 <div className="hero-heading site-section-item-input">
-                  <h1>Expert Custom Framing Services</h1>
+                  <h1 style={{ fontSize: "clamp(38px, 4.8vw, 66px)" }}>
+                    Framing and Protecting your Treasured Artwork &amp; Memories
+                  </h1>
                 </div>
 
                 <div className="hero-sub site-section-item-input">
                   <p>
-                    At Team Valley Picture Framing, we offer high-quality
-                    bespoke framing solutions that enhance your treasured
-                    artworks and memorabilia. With over 40 years of experience,
-                    our expert craftsmanship ensures every piece is beautifully
-                    framed to last.
+                    At Mystudio52, we offer bespoke solutions in framing all
+                    types of art, including photographs, posters, original
+                    canvas oil paintings, needlework and football memorabilia.
+                    We treat every piece with the utmost care and attention it
+                    deserves.
                   </p>
                 </div>
 
@@ -47,7 +49,7 @@ export default function HeroBanner() {
                       className="te-button"
                       style={{ background: "#000000", color: "#ffffff" }}
                     >
-                      Get in touch
+                      Get a Quote
                     </Link>
                     <Link
                       href="/services"
@@ -58,7 +60,7 @@ export default function HeroBanner() {
                         border: "1px solid #ffffff",
                       }}
                     >
-                      Services
+                      Our Services
                     </Link>
                   </div>
                 </div>
@@ -77,7 +79,9 @@ export default function HeroBanner() {
                   </div>
                   <div className="hero-trust-detail">
                     <StarRow rating={5} className="hero-stars" starClass="star" />
-                    <p className="hero-trust-label">4.8/5 · 104+ reviews</p>
+                    <p className="hero-trust-label">
+                      8+ Years Experience · Conservation Standards
+                    </p>
                   </div>
                 </div>
               </div>

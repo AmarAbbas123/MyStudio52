@@ -35,13 +35,14 @@ export default function ContactFormDark() {
             </div>
 
             <div className="cf5-heading site-section-item-input">
-              <h2>Get in Touch</h2>
+              <h2>Request a Framing Quote Today</h2>
             </div>
 
             <div className="cf5-lead site-section-item-input">
               <p>
-                Feel free to contact us for inquiries or to discuss your framing
-                needs.
+                Ready to frame your art &amp; memories with care and precision?
+                Get in touch for personalised advice or a framing quote. Our
+                team at Mystudio52 is here to assist you every step of the way.
               </p>
             </div>
 
@@ -53,7 +54,7 @@ export default function ContactFormDark() {
                 <span className="cf5-method-detail">
                   <span className="cf5-method-label">Call</span>
                   <a
-                    href={`tel:${SITE_INFO.phone}`}
+                    href={`tel:${SITE_INFO.phoneHref}`}
                     className="cf5-method-value"
                   >
                     {SITE_INFO.phone}
@@ -102,8 +103,8 @@ export default function ContactFormDark() {
                   Request received
                 </h3>
                 <p style={{ color: "#6b655c", fontSize: 15 }}>
-                  Thank you, {name || "friend"}. Team Valley Picture Framing
-                  will reply to your enquiry shortly.
+                  Thank you, {name || "friend"}. Mystudio52 will reply to your
+                  enquiry shortly.
                 </p>
                 <button
                   type="button"

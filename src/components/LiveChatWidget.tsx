@@ -81,8 +81,8 @@ export default function LiveChatWidget() {
                   Message received!
                 </p>
                 <p style={{ color: "#6b655c", fontSize: 14 }}>
-                  Thanks for contacting Team Valley Picture Framing. We&apos;ll be
-                  in touch shortly.
+                  Thanks for contacting Mystudio52. We&apos;ll be in touch
+                  shortly.
                 </p>
                 <button
                   type="button"

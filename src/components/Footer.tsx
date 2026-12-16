@@ -8,12 +8,18 @@ export default function Footer() {
       <div className="footer2-inner">
         <div className="footer2-cols">
           <div className="footer2-brand">
-            <img
-              src={SITE_INFO.logoSmallUrl}
-              alt={SITE_INFO.name}
-              className="footer2-logo"
-              loading="lazy"
-            />
+            <div
+              className="footer2-title"
+              style={{
+                fontFamily: "var(--heading-font)",
+                fontSize: "26px",
+                fontWeight: 600,
+                color: "#1b1b19",
+                lineHeight: 1.1,
+              }}
+            >
+              {SITE_INFO.name}
+            </div>
             <div className="footer2-tagline">{SITE_INFO.tagline}</div>
           </div>
 
@@ -36,7 +42,7 @@ export default function Footer() {
             <h5 className="footer2-heading">Get in touch</h5>
             <ul>
               <li>
-                <a href={`tel:${SITE_INFO.phone}`}>
+                <a href={`tel:${SITE_INFO.phoneHref}`}>
                   <Phone size={15} color="#9a9387" strokeWidth={1.75} />
                   <span>{SITE_INFO.phone}</span>
                 </a>

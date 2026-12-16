@@ -4,12 +4,12 @@ import ContactBarStrip from "@/components/ContactBarStrip";
 import ServicesGrid from "@/components/ServicesGrid";
 import SocialIconsBar from "@/components/SocialIconsBar";
 import WhyChooseUs from "@/components/WhyChooseUs";
-import { ReviewsGridSection } from "@/components/ReviewsSection";
+import ArtForSaleSection from "@/components/ArtForSaleSection";
 import ContactFormDark from "@/components/ContactFormDark";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Home | Team Valley Picture Framing",
+    absolute: "Home | Mystudio52",
   },
 };
 
@@ -21,11 +21,7 @@ export default function HomePage() {
       <ServicesGrid />
       <SocialIconsBar />
       <WhyChooseUs />
-      <ReviewsGridSection
-        eyebrow="Hear from our happy clients"
-        heading="Customer Reviews"
-        showCta={true}
-      />
+      <ArtForSaleSection />
       <ContactFormDark />
     </>
   );

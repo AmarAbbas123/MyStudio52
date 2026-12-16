@@ -15,13 +15,19 @@ export default function Navbar() {
       <div className="nav2-inner">
         <div className="site-logo">
           <Link href="/" className="link" aria-label={SITE_INFO.name}>
-            <div className="responsive-image">
-              <img
-                src={SITE_INFO.logoUrl}
-                alt={`${SITE_INFO.name} logo`}
-                loading="eager"
-              />
-            </div>
+            <span
+              style={{
+                fontFamily: "var(--heading-font)",
+                fontSize: "24px",
+                fontWeight: 700,
+                letterSpacing: "0.04em",
+                color: "#000000",
+                lineHeight: 1,
+                display: "inline-block",
+              }}
+            >
+              {SITE_INFO.name}
+            </span>
           </Link>
         </div>
 
@@ -78,7 +84,7 @@ export default function Navbar() {
           </div>
 
           <a
-            href={`tel:${SITE_INFO.phone}`}
+            href={`tel:${SITE_INFO.phoneHref}`}
             className="nav2-cta nav2-phone"
             onClick={() => setMenuOpen(false)}
           >
@@ -88,7 +94,7 @@ export default function Navbar() {
         </div>
 
         <a
-          href={`tel:${SITE_INFO.phone}`}
+          href={`tel:${SITE_INFO.phoneHref}`}
           className="nav2-mobile-phone"
           aria-label={`Call ${SITE_INFO.phone}`}
         >

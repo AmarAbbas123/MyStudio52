@@ -9,10 +9,10 @@ export default function ServicesGrid() {
         <div className="services5-head">
           <div className="services5-head-text">
             <div className="services5-eyebrow site-section-item-input">
-              Tailored solutions for every need
+              Services We Offer
             </div>
             <div className="services5-heading site-section-item-input">
-              <h2>Our Services</h2>
+              <h2>Bespoke Framing &amp; Craftsmanship</h2>
             </div>
           </div>
 

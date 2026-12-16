@@ -47,13 +47,13 @@ export default function ContactPageSection() {
                 <div className="cf6-card-body">
                   <span className="cf6-card-label">Call us</span>
                   <a
-                    href={`tel:${SITE_INFO.phone}`}
+                    href={`tel:${SITE_INFO.phoneHref}`}
                     className="cf6-card-value"
                   >
                     <p>{SITE_INFO.phone}</p>
                   </a>
                   <span className="cf6-card-note">
-                    <p>Mon–Sat, 7am–7pm</p>
+                    <p>{SITE_INFO.addressNote}</p>
                   </span>
                 </div>
               </div>

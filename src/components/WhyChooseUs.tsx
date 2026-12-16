@@ -1,26 +1,26 @@
-import { Award, BadgeCheck, HeartHandshake, MapPin, Sparkles } from "lucide-react";
+import { Award, BadgeCheck, HeartHandshake, ShieldCheck, Truck } from "lucide-react";
 import { SITE_INFO } from "@/data/siteData";
 
 const FEATURES = [
   {
     icon: BadgeCheck,
-    title: "Expert Craftsmanship",
-    text: "Our skilled team has decades of experience in bespoke framing.",
+    title: "Experience",
+    text: "With 8 years of experience we possess in-depth knowledge of framing techniques and materials ensuring the preservation of cherished pieces for generations to come.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Conservation & Museum Standards",
+    text: "All our mount boards are acid free to protect your artwork. We are dedicated to providing a professional, archival result.",
   },
   {
     icon: HeartHandshake,
-    title: "Personalised Service",
-    text: "We prioritise your vision and work closely with you throughout the framing process.",
+    title: "Personalisation",
+    text: "We understand that every piece has its own story, and we work closely with you to provide personalised framing solutions that complement your style.",
   },
   {
-    icon: MapPin,
-    title: "Quality Materials",
-    text: "We use only the highest quality materials to ensure longevity and durability.",
-  },
-  {
-    icon: Sparkles,
-    title: "Local Business",
-    text: "Established in Newcastle, we’re proud to serve our community with passion.",
+    icon: Truck,
+    title: "Delivery & Collection",
+    text: "Local delivery and collection within a 30-mile radius of Arbroath, plus global shipping via UPS and FedEx.",
   },
 ];
 
@@ -33,7 +33,7 @@ export default function WhyChooseUs() {
             <div className="wcu-frame">
               <img
                 src={SITE_INFO.whyChooseUsImageUrl}
-                alt="Team Valley Picture Framing craftsmanship"
+                alt="Mystudio52 bespoke framing craftsmanship"
                 loading="lazy"
               />
             </div>
@@ -44,7 +44,7 @@ export default function WhyChooseUs() {
                 <div className="wcu-promise-label site-section-item-input">Our promise</div>
               </div>
               <div className="wcu-promise-text site-section-item-input">
-                We stand behind everything we do.
+                Quality will never be compromised.
               </div>
             </div>
           </div>
@@ -53,19 +53,20 @@ export default function WhyChooseUs() {
             <div className="wcu-eyebrow-row">
               <span className="wcu-line" />
               <div className="wcu-eyebrow site-section-item-input">
-                Experience and quality you can trust
+                Trustworthy Framing Solutions
               </div>
             </div>
 
             <div className="wcu-heading site-section-item-input">
-              <h2>Why Choose Us?</h2>
+              <h2>Bespoke Framing with 8 Plus Years of Experience</h2>
             </div>
 
             <div className="wcu-lead site-section-item-input">
               <p>
-                At Team Valley Picture Framing, we are dedicated to providing an
-                exceptional framing experience tailored to your needs. Here are
-                four reasons to choose us.
+                At Mystudio52, we offer bespoke solutions in framing all types of
+                art, including photographs, posters, original canvas oil
+                paintings, needlework and football memorabilia. We treat every
+                piece with the utmost care and attention it deserves.
               </p>
             </div>
 
@@ -88,16 +89,16 @@ export default function WhyChooseUs() {
 
             <div className="wcu-stats items-wrapper">
               <div className="wcu-stat list-group-item js-animate">
-                <div className="wcu-stat-num site-section-item-input">100%</div>
-                <div className="wcu-stat-label site-section-item-input">Would recommend</div>
+                <div className="wcu-stat-num site-section-item-input">8+ Yrs</div>
+                <div className="wcu-stat-label site-section-item-input">Framing experience</div>
               </div>
               <div className="wcu-stat list-group-item js-animate">
-                <div className="wcu-stat-num site-section-item-input">5★</div>
-                <div className="wcu-stat-label site-section-item-input">Customer rated</div>
+                <div className="wcu-stat-num site-section-item-input">Acid-Free</div>
+                <div className="wcu-stat-label site-section-item-input">Museum standards</div>
               </div>
               <div className="wcu-stat list-group-item js-animate">
-                <div className="wcu-stat-num site-section-item-input">Local</div>
-                <div className="wcu-stat-label site-section-item-input">&amp; independent</div>
+                <div className="wcu-stat-num site-section-item-input">Up to 2m</div>
+                <div className="wcu-stat-label site-section-item-input">Canvas stretching</div>
               </div>
             </div>
           </div>
