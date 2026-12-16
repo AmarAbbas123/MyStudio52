@@ -179,23 +179,6 @@ export const SERVICES: ServiceItem[] = [
     ],
     link: "/services",
   },
-  {
-    id: "art-for-sale-delivery",
-    number: "06",
-    icon: "picture-in-picture",
-    title: "Art for Sale & Delivery",
-    description:
-      "We collect prints and framed photographs available to purchase, updated regularly. Delivery and collection locally within a 30-mile radius, plus global shipping via UPS and FedEx.",
-    image:
-      "https://mystudio52.com/wp-content/uploads/2024/08/431097013_18342677701096004_348311783238399567_n.jpg",
-    features: [
-      "Curated framed prints & etchings",
-      "30-mile local delivery & collection",
-      "Global UPS & FedEx freight shipping",
-      "Call for artist, size & pricing details",
-    ],
-    link: "/contact",
-  },
 ];
 
 export const HERO_TRUST_AVATARS = [
