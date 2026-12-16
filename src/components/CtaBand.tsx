@@ -31,7 +31,7 @@ export default function CtaBand({
                 Get in touch
               </Link>
               <a
-                href={`tel:${SITE_INFO.altPhone}`}
+                href={`tel:${SITE_INFO.phoneHref}`}
                 className="te-button"
                 style={{
                   background: "transparent",

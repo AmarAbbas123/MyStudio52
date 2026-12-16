@@ -72,7 +72,7 @@ export const SITE_INFO = {
 export const NAV_LINKS: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "Gallery", href: "/gallery" },
-  { label: "Reviews", href: "/reviews" },
+  { label: "About Us", href: "/about-us" },
   { label: "Contact", href: "/contact" },
   { label: "Services", href: "/services" },
 ];
