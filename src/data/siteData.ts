@@ -77,18 +77,6 @@ export const NAV_LINKS: NavItem[] = [
 
 export const FOOTER_SEO_LINKS: NavItem[] = [
   { label: "Privacy Policy", href: "/privacy-policy" },
-  {
-    label: "Custom Framing in Newcastle Upon Tyne",
-    href: "/custom-framing-in-newcastle-upon-tyne",
-  },
-  {
-    label: "Art Mounting in Newcastle Upon Tyne",
-    href: "/art-mounting-in-newcastle-upon-tyne",
-  },
-  {
-    label: "Canvas Stretching in Newcastle Upon Tyne",
-    href: "/canvas-stretching-in-newcastle-upon-tyne",
-  },
 ];
 
 export const SERVICES: ServiceItem[] = [

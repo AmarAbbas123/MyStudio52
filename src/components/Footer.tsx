@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Phone, Mail } from "lucide-react";
-import { FOOTER_SEO_LINKS, NAV_LINKS, SITE_INFO } from "@/data/siteData";
+import { FOOTER_SEO_LINKS, NAV_LINKS, SERVICES, SITE_INFO } from "@/data/siteData";
 
 export default function Footer() {
   return (
@@ -25,6 +25,21 @@ export default function Footer() {
                   <div className="dynamic-link">
                     <Link href={item.href} className="link">
                       {item.label}
+                    </Link>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="footer2-col">
+            <h5 className="footer2-heading">Services</h5>
+            <ul>
+              {SERVICES.map((service) => (
+                <li key={service.id}>
+                  <div className="dynamic-link">
+                    <Link href={service.link} className="link">
+                      {service.title}
                     </Link>
                   </div>
                 </li>
