@@ -1,9 +1,12 @@
 "use client";
 
-import { useState, FormEvent } from "react";
+import { useState } from "react";
 import Link from "next/link";
-import { ChevronDown, ChevronLeft, ChevronRight, Mail, Phone, X } from "lucide-react";
-import { SITE_INFO } from "@/data/siteData";
+import { Award, ChevronDown, ChevronLeft, ChevronRight, Mail, MapPin, Phone, X } from "lucide-react";
+import { HERO_TRUST_AVATARS, SITE_INFO } from "@/data/siteData";
+import { StarRow } from "./Icons";
+import ContactBarStrip from "./ContactBarStrip";
+import ContactFormDark from "./ContactFormDark";
 
 interface SeoSection {
   id: string;
@@ -18,236 +21,464 @@ function stripTags(html: string): string {
   return html.replace(/<[^>]+>/g, "").trim();
 }
 
-function LandingHeroForm({ section }: { section: SeoSection }) {
-  const [sent, setSent] = useState(false);
-  const [captcha, setCaptcha] = useState("");
-  const [err, setErr] = useState("");
+const OTHER_SEO_LINKS = [
+  {
+    label: "Custom Framing in Newcastle Upon Tyne",
+    href: "/custom-framing-in-newcastle-upon-tyne",
+  },
+  {
+    label: "Art Mounting in Newcastle Upon Tyne",
+    href: "/art-mounting-in-newcastle-upon-tyne",
+  },
+  {
+    label: "Canvas Stretching in Newcastle Upon Tyne",
+    href: "/canvas-stretching-in-newcastle-upon-tyne",
+  },
+];
 
-  function onSubmit(e: FormEvent) {
-    e.preventDefault();
-    if (captcha.trim() !== "14") {
-      setErr("Please enter 14 (6 + 8).");
-      return;
-    }
-    setErr("");
-    setSent(true);
-  }
+export default function SeoLandingPage({ sections }: { sections: SeoSection[] }) {
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
 
-  return (
-    <section className="site-section js-animate page-section section-contactform">
-      <div className="section-contactform-layout3">
-        <div className="landing-form">
-          <div className="responsive-image contact-background">
-            <img
-              src={(section.content.image as string) || SITE_INFO.heroImageUrl}
-              alt={stripTags((section.content.heading as string) || "Framing")}
-            />
-          </div>
-          <div className="two-columns form-layout3-wrapper">
-            <div className="form-layout3-content col">
-              <div
-                className="site-section-item-input"
-                dangerouslySetInnerHTML={{
-                  __html: (section.content.heading as string) || "",
-                }}
-              />
-              <div
-                className="site-section-item-input"
-                dangerouslySetInnerHTML={{
-                  __html: (section.content.content as string) || "",
-                }}
-              />
-            </div>
-
-            <div className="col form-wrapper">
-              {sent ? (
-                <div
-                  style={{
-                    background: "hsla(0,0%,100%,.85)",
-                    borderRadius: 10,
-                    padding: 28,
-                    textAlign: "center",
-                  }}
-                >
-                  <h3 style={{ marginBottom: 8 }}>Enquiry Sent</h3>
-                  <p style={{ color: "#3a3733" }}>
-                    Thanks for contacting {SITE_INFO.name}. We will reply shortly.
-                  </p>
-                </div>
-              ) : (
-                <form onSubmit={onSubmit}>
-                  <div className="two-columns">
-                    <div className="col">
-                      <input required type="text" placeholder="First Name" />
-                    </div>
-                    <div className="col">
-                      <input type="text" placeholder="Last Name" />
-                    </div>
-                  </div>
-                  <div className="two-columns">
-                    <div className="col">
-                      <input required type="email" placeholder="Email Address" />
-                    </div>
-                    <div className="col">
-                      <input required type="tel" placeholder="Phone Number" />
-                    </div>
-                  </div>
-                  <textarea rows={3} placeholder="Enter your message" />
-                  <div className="input-wrapper captcha">
-                    <input
-                      required
-                      type="number"
-                      placeholder="What is 6 + 8?"
-                      value={captcha}
-                      onChange={(e) => setCaptcha(e.target.value)}
-                    />
-                  </div>
-                  {err && (
-                    <p style={{ color: "#b91c1c", fontSize: 12, margin: "4px 5px" }}>
-                      {err}
-                    </p>
-                  )}
-                  <div className="send-enquiry">
-                    <p className="site-form-privacy-notice">
-                      {SITE_INFO.name} will only use these details to reply to
-                      your enquiry. <Link href="/privacy-policy">Privacy policy</Link>
-                    </p>
-                    <button type="submit" className="btn">
-                      Send Enquiry
-                    </button>
-                  </div>
-                </form>
-              )}
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+  const heroSec = sections.find(
+    (s) => s.type === "contactform" && s.layout === "layout3"
   );
-}
+  const textImageSecs = sections.filter((s) => s.type === "textimage");
+  const faqSec = sections.find((s) => s.type === "accordion");
+  const gallerySec = sections.find((s) => s.type === "gallery");
+  const textBlocks = sections.filter((s) => s.type === "textblock");
 
-function FaqAccordion({ section }: { section: SeoSection }) {
-  const [openIdx, setOpenIdx] = useState<number | null>(null);
+  const heroTitle = stripTags((heroSec?.content.heading as string) || "");
+  const heroCopy = stripTags((heroSec?.content.content as string) || "");
+  const heroImage =
+    (heroSec?.content.image as string) || SITE_INFO.heroImageUrl;
+
+  const firstSplit = textImageSecs[0];
+  const secondSplit = textImageSecs[1];
+  const galleryItems = (gallerySec?.items || []).slice(0, 5);
+
+  // Separate address block from editorial text blocks
+  const editorialBlocks = textBlocks.filter(
+    (tb) => !((tb.content.content as string) || "").includes("<address")
+  );
+  const mainArticleBlocks = editorialBlocks.filter(
+    (tb) => !((tb.content.content as string) || "").includes("Other services")
+  );
+
   return (
-    <section
-      className="site-section js-animate page-section section-accordion"
-      style={{ background: section.background || "#f7f7f7" }}
-    >
-      <div className="section-accordion-layout1">
-        <div className="padding-tb-large">
-          <div className="align-center justify-center border-wrapper">
-            <div className="border-decoration border-dark" />
-            <div className="site-section-item-input has-decoration">
-              <h2>FAQs</h2>
-            </div>
-            <div className="border-decoration border-dark" />
-          </div>
-          <div className="centered">
-            <div className="site-section-item-input">
-              <h3>Frequently Asked Questions</h3>
-            </div>
-          </div>
-          <div className="container">
-            <div className="margin-tb-large">
-              <div className="items-wrapper">
-                {section.items.map((item, idx) => {
-                  const contentObj = item.content as
-                    | { title?: string; content?: string }
-                    | undefined;
-                  const titleHtml =
-                    (item.title as string) || contentObj?.title || "";
-                  const bodyHtml =
-                    typeof item.content === "string"
-                      ? item.content
-                      : contentObj?.content || "";
-                  const isOpen = openIdx === idx;
-                  return (
-                    <div
-                      key={idx}
-                      className={`accordion-item list-group-item js-animate ${
-                        isOpen ? "is-active" : ""
-                      }`}
-                    >
-                      <button
-                        type="button"
-                        className="accordion-heading"
-                        onClick={() => setOpenIdx(isOpen ? null : idx)}
-                      >
-                        <span
-                          className="site-section-item-input"
-                          dangerouslySetInnerHTML={{ __html: titleHtml }}
-                        />
-                        <ChevronDown
-                          size={32}
-                          strokeWidth={1.75}
-                          className="accordion-arrow"
-                        />
-                      </button>
-                      {isOpen && (
-                        <div
-                          className="accordion-content"
-                          dangerouslySetInnerHTML={{ __html: bodyHtml }}
-                        />
-                      )}
+    <>
+      {/* 1. Editorial Hero Banner matching homepage design */}
+      <section className="site-section js-animate page-section section-hero">
+        <div className="section-hero-layout4">
+          <div className="hero-banner-layout items-wrapper">
+            <div className="hero-banner list-group-item js-animate">
+              <div className="responsive-image hero-banner-image">
+                <img
+                  src={heroImage}
+                  alt={heroTitle}
+                  loading="eager"
+                  fetchPriority="high"
+                />
+              </div>
+              <div className="hero-banner-scrim" />
+              <div className="hero-banner-inner">
+                <div className="hero-banner-content">
+                  <div className="hero-eyebrow-row">
+                    <span className="hero-line" />
+                    <div className="hero-eyebrow site-section-item-input">
+                      Newcastle Upon Tyne · Bespoke Framing
                     </div>
-                  );
-                })}
+                  </div>
+
+                  <div className="hero-heading site-section-item-input">
+                    <h1>{heroTitle}</h1>
+                  </div>
+
+                  <div className="hero-sub site-section-item-input">
+                    <p>{heroCopy}</p>
+                  </div>
+
+                  <div className="hero-banner-buttons">
+                    <div className="wbs-row">
+                      <Link
+                        href="/contact"
+                        className="te-button"
+                        style={{ background: "#000000", color: "#ffffff" }}
+                      >
+                        Get in touch
+                      </Link>
+                      <Link
+                        href="/gallery"
+                        className="te-button"
+                        style={{
+                          background: "transparent",
+                          color: "#ffffff",
+                          border: "1px solid #ffffff",
+                        }}
+                      >
+                        View Gallery
+                      </Link>
+                    </div>
+                  </div>
+
+                  <div className="hero-banner-trust">
+                    <div className="hero-avatars">
+                      {HERO_TRUST_AVATARS.map((person) => (
+                        <img
+                          key={person.name}
+                          src={person.url}
+                          alt={person.name}
+                          referrerPolicy="no-referrer"
+                          className="hero-avatar"
+                        />
+                      ))}
+                    </div>
+                    <div className="hero-trust-detail">
+                      <StarRow
+                        rating={5}
+                        className="hero-stars"
+                        starClass="star"
+                      />
+                      <p className="hero-trust-label">4.8/5 · 104+ reviews</p>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
-  );
-}
+      </section>
 
-function GalleryLayout2({ section }: { section: SeoSection }) {
-  const [activeIdx, setActiveIdx] = useState<number | null>(null);
-  const items = section.items.slice(0, 5);
+      {/* 2. Contact Strip (#404040) */}
+      <ContactBarStrip />
 
-  return (
-    <section
-      className="site-section js-animate page-section section-gallery"
-      style={{ background: section.background || "#2B2B2B" }}
-    >
-      <div className="section-gallery-layout2">
-        <div className="gallery-wrapper container">
-          <div className="items-wrapper">
-            {items.map((item, idx) => (
-              <div key={idx} className="template-item list-group-item js-animate">
-                <div
-                  className="gallery-clickable"
-                  role="button"
-                  tabIndex={0}
-                  onClick={() => setActiveIdx(idx)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      setActiveIdx(idx);
+      {/* 3. First Editorial Split (#ffffff) */}
+      {firstSplit && (
+        <section
+          className="site-section js-animate page-section section-textimage-layout4"
+          style={{ background: "#ffffff" }}
+        >
+          <div className="wcu">
+            <div className="wcu-grid">
+              <div className="wcu-media">
+                <div className="wcu-frame">
+                  <img
+                    src={
+                      (firstSplit.content.image as string) ||
+                      SITE_INFO.whyChooseUsImageUrl
                     }
+                    alt={
+                      (firstSplit.content.imgAltText as string) || heroTitle
+                    }
+                    loading="lazy"
+                  />
+                </div>
+                <div className="wcu-promise">
+                  <div className="wcu-promise-head">
+                    <Award size={18} strokeWidth={1.8} />
+                    <div className="wcu-promise-label site-section-item-input">
+                      Our promise
+                    </div>
+                  </div>
+                  <div className="wcu-promise-text site-section-item-input">
+                    Over 40 years of craftsmanship.
+                  </div>
+                </div>
+              </div>
+
+              <div className="wcu-content">
+                <div className="wcu-eyebrow-row">
+                  <span className="wcu-line" />
+                  <div className="wcu-eyebrow site-section-item-input">
+                    Tailored Craftsmanship
+                  </div>
+                </div>
+
+                <div className="wcu-heading site-section-item-input">
+                  <h2>
+                    {stripTags((firstSplit.content.heading as string) || "")}
+                  </h2>
+                </div>
+
+                <div className="wcu-lead site-section-item-input">
+                  <p>
+                    {stripTags((firstSplit.content.content as string) || "")}
+                  </p>
+                </div>
+
+                <div style={{ marginTop: 28 }}>
+                  <Link
+                    href="/contact"
+                    className="te-button"
+                    style={{
+                      background: "transparent",
+                      color: "#1B1B19",
+                      border: "1px solid #1B1B19",
+                    }}
+                  >
+                    Request a free quote
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 4. Second Editorial Split (#f4f3f0, reversed) */}
+      {secondSplit && (
+        <section
+          className="site-section js-animate page-section section-textimage-layout4"
+          style={{ background: "#f4f3f0" }}
+        >
+          <div className="wcu">
+            <div className="wcu-grid">
+              <div className="wcu-content">
+                <div className="wcu-eyebrow-row">
+                  <span className="wcu-line" />
+                  <div className="wcu-eyebrow site-section-item-input">
+                    Serving Newcastle Upon Tyne
+                  </div>
+                </div>
+
+                <div className="wcu-heading site-section-item-input">
+                  <h2>
+                    {stripTags((secondSplit.content.heading as string) || "")}
+                  </h2>
+                </div>
+
+                <div className="wcu-lead site-section-item-input">
+                  <p>
+                    {stripTags((secondSplit.content.content as string) || "")}
+                  </p>
+                </div>
+
+                <div style={{ marginTop: 28 }}>
+                  <Link
+                    href="/services"
+                    className="te-button"
+                    style={{ background: "#000000", color: "#ffffff" }}
+                  >
+                    Explore all services
+                  </Link>
+                </div>
+              </div>
+
+              <div className="wcu-media">
+                <div className="wcu-frame">
+                  <img
+                    src={
+                      (secondSplit.content.image as string) ||
+                      SITE_INFO.heroImageUrl
+                    }
+                    alt={
+                      (secondSplit.content.imgAltText as string) || heroTitle
+                    }
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 5. 5-Photo Editorial Gallery Grid (#ffffff) */}
+      {galleryItems.length > 0 && (
+        <section className="site-section js-animate page-section seo-gallery-band">
+          <div className="seo-band-inner">
+            <div className="services5-head">
+              <div className="services5-head-text">
+                <div className="services5-eyebrow site-section-item-input">
+                  Our work
+                </div>
+                <div className="services5-heading site-section-item-input">
+                  <h2>Recent Framing Projects</h2>
+                </div>
+              </div>
+              <div className="services5-btn-wrap">
+                <Link
+                  href="/gallery"
+                  className="te-button"
+                  style={{
+                    background: "transparent",
+                    color: "#1B1B19",
+                    border: "1px solid #1B1B19",
                   }}
                 >
-                  <div className="responsive-image">
+                  View Full Gallery
+                </Link>
+              </div>
+            </div>
+
+            <div className="seo-mosaic items-wrapper">
+              {galleryItems.map((item, idx) => (
+                <div
+                  key={idx}
+                  className="seo-mosaic-item list-group-item js-animate"
+                >
+                  <div
+                    className="gbento-frame"
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`View gallery image ${idx + 1}`}
+                    onClick={() => setLightboxIdx(idx)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setLightboxIdx(idx);
+                      }
+                    }}
+                  >
                     <img
                       src={
                         (item.image as string) || SITE_INFO.whyChooseUsImageUrl
                       }
-                      alt={(item.imgAltText as string) || `Gallery ${idx + 1}`}
+                      alt={
+                        (item.imgAltText as string) ||
+                        `Framing project ${idx + 1}`
+                      }
                       loading="lazy"
                     />
                   </div>
                 </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 6. Editorial FAQs (#f4f3f0) */}
+      {faqSec && (
+        <section className="site-section js-animate page-section seo-faq-band">
+          <div className="seo-band-inner">
+            <div className="rev3-head">
+              <div className="rev3-eyebrow-row">
+                <span className="rev3-line" />
+                <div className="rev3-eyebrow site-section-item-input">FAQs</div>
+                <span className="rev3-line" />
               </div>
-            ))}
+              <div className="rev3-heading site-section-item-input">
+                <h2>Frequently Asked Questions</h2>
+              </div>
+            </div>
+
+            <div className="seo-faq-list items-wrapper">
+              {faqSec.items.map((item, idx) => {
+                const contentObj = item.content as
+                  | { title?: string; content?: string }
+                  | undefined;
+                const question = stripTags(
+                  (item.title as string) || contentObj?.title || ""
+                );
+                const answerHtml =
+                  typeof item.content === "string"
+                    ? item.content
+                    : contentObj?.content || "";
+                const isOpen = openFaq === idx;
+                return (
+                  <div
+                    key={idx}
+                    className={`seo-faq-card list-group-item js-animate ${
+                      isOpen ? "is-open" : ""
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      className="seo-faq-trigger"
+                      aria-expanded={isOpen}
+                      onClick={() => setOpenFaq(isOpen ? null : idx)}
+                    >
+                      <span className="seo-faq-num">
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
+                      <span className="seo-faq-q">{question}</span>
+                      <ChevronDown size={20} className="seo-faq-chev" />
+                    </button>
+                    {isOpen && (
+                      <div
+                        className="seo-faq-body"
+                        dangerouslySetInnerHTML={{ __html: answerHtml }}
+                      />
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 7. Local Newcastle Editorial Guide & Service Info (#ffffff) */}
+      <section className="site-section js-animate page-section seo-article-band">
+        <div className="seo-band-inner">
+          <div className="seo-article-grid">
+            <div className="seo-article-main">
+              <div className="wcu-eyebrow-row">
+                <span className="wcu-line" />
+                <div className="wcu-eyebrow site-section-item-input">
+                  Local Expertise
+                </div>
+              </div>
+              {mainArticleBlocks.map((tb) => (
+                <div
+                  key={tb.id}
+                  className="seo-prose site-section-item-input"
+                  dangerouslySetInnerHTML={{
+                    __html: (tb.content.content as string) || "",
+                  }}
+                />
+              ))}
+            </div>
+
+            <aside className="seo-article-aside">
+              <div className="seo-aside-card">
+                <div className="seo-aside-eyebrow">Workshop Details</div>
+                <h3>Team Valley Picture Framing</h3>
+                <p className="seo-aside-sub">
+                  Serving Newcastle Upon Tyne and surrounding areas
+                </p>
+
+                <ul className="seo-aside-contact">
+                  <li>
+                    <Phone size={16} />
+                    <a href={`tel:${SITE_INFO.phone}`}>{SITE_INFO.phone}</a>
+                  </li>
+                  <li>
+                    <Mail size={16} />
+                    <a href={`mailto:${SITE_INFO.email}`}>{SITE_INFO.email}</a>
+                  </li>
+                  <li>
+                    <MapPin size={16} />
+                    <span>{SITE_INFO.address}</span>
+                  </li>
+                </ul>
+
+                <div className="seo-aside-divider" />
+
+                <div className="seo-aside-eyebrow">Other Services</div>
+                <ul className="seo-aside-links">
+                  {OTHER_SEO_LINKS.map((link) => (
+                    <li key={link.href}>
+                      <Link href={link.href}>{link.label}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </aside>
           </div>
         </div>
-      </div>
+      </section>
 
-      {activeIdx !== null && (
+      {/* 8. Dark Contact Form Band (#211F1C) matching homepage */}
+      <ContactFormDark />
+
+      {/* Lightbox Modal for gallery preview */}
+      {lightboxIdx !== null && (
         <div
           role="dialog"
           aria-modal="true"
-          onClick={() => setActiveIdx(null)}
+          onClick={() => setLightboxIdx(null)}
           style={{
             position: "fixed",
             inset: 0,
@@ -262,7 +493,7 @@ function GalleryLayout2({ section }: { section: SeoSection }) {
           <button
             type="button"
             aria-label="Close preview"
-            onClick={() => setActiveIdx(null)}
+            onClick={() => setLightboxIdx(null)}
             style={{
               position: "absolute",
               top: 20,
@@ -283,10 +514,12 @@ function GalleryLayout2({ section }: { section: SeoSection }) {
           </button>
           <button
             type="button"
-            aria-label="Previous"
+            aria-label="Previous image"
             onClick={(e) => {
               e.stopPropagation();
-              setActiveIdx((activeIdx - 1 + items.length) % items.length);
+              setLightboxIdx(
+                (lightboxIdx - 1 + galleryItems.length) % galleryItems.length
+              );
             }}
             style={{
               position: "absolute",
@@ -306,17 +539,27 @@ function GalleryLayout2({ section }: { section: SeoSection }) {
             <ChevronLeft size={24} />
           </button>
           <img
-            src={(items[activeIdx].image as string) || SITE_INFO.whyChooseUsImageUrl}
-            alt={(items[activeIdx].imgAltText as string) || "Gallery preview"}
+            src={
+              (galleryItems[lightboxIdx].image as string) ||
+              SITE_INFO.whyChooseUsImageUrl
+            }
+            alt={
+              (galleryItems[lightboxIdx].imgAltText as string) ||
+              "Framing preview"
+            }
             onClick={(e) => e.stopPropagation()}
-            style={{ maxHeight: "86vh", maxWidth: "86vw", objectFit: "contain" }}
+            style={{
+              maxHeight: "86vh",
+              maxWidth: "86vw",
+              objectFit: "contain",
+            }}
           />
           <button
             type="button"
-            aria-label="Next"
+            aria-label="Next image"
             onClick={(e) => {
               e.stopPropagation();
-              setActiveIdx((activeIdx + 1) % items.length);
+              setLightboxIdx((lightboxIdx + 1) % galleryItems.length);
             }}
             style={{
               position: "absolute",
@@ -337,232 +580,6 @@ function GalleryLayout2({ section }: { section: SeoSection }) {
           </button>
         </div>
       )}
-    </section>
-  );
-}
-
-function DarkBottomForm({ background }: { background?: string }) {
-  const [sent, setSent] = useState(false);
-  const [captcha, setCaptcha] = useState("");
-  const [err, setErr] = useState("");
-
-  function onSubmit(e: FormEvent) {
-    e.preventDefault();
-    if (captcha.trim() !== "18") {
-      setErr("Please enter 18 (10 + 8).");
-      return;
-    }
-    setErr("");
-    setSent(true);
-  }
-
-  return (
-    <section
-      className="site-section js-animate page-section section-contactform"
-      style={{ background: background || "#303030" }}
-    >
-      <div className="section-contactform-layout1">
-        <div className="container">
-          <div className="align-center justify-center padding-tb-large border-wrapper">
-            <div className="border-decoration border-light" />
-            <div className="site-section-item-input has-decoration">
-              <h2>
-                <span style={{ color: "#fff" }}>Get In Touch</span>
-              </h2>
-            </div>
-            <div className="border-decoration border-light" />
-          </div>
-
-          <div className="form-wrapper">
-            {sent ? (
-              <p style={{ textAlign: "center", fontWeight: 600, color: "#fff", padding: "24px 0" }}>
-                Thank you! Your enquiry has been received.
-              </p>
-            ) : (
-              <form className="margin-b-medium" onSubmit={onSubmit}>
-                <div className="two-columns">
-                  <div className="col">
-                    <input required type="text" placeholder="First Name" />
-                  </div>
-                  <div className="col">
-                    <input type="text" placeholder="Last Name" />
-                  </div>
-                </div>
-                <div className="two-columns">
-                  <div className="col">
-                    <input required type="email" placeholder="Email Address" />
-                  </div>
-                  <div className="col">
-                    <input required type="tel" placeholder="Phone Number" />
-                  </div>
-                </div>
-                <textarea rows={4} placeholder="Enter your message" />
-                <div className="input-wrapper captcha">
-                  <input
-                    required
-                    type="number"
-                    placeholder="What is 10 + 8?"
-                    value={captcha}
-                    onChange={(e) => setCaptcha(e.target.value)}
-                  />
-                </div>
-                {err && (
-                  <p style={{ color: "#fca5a5", fontSize: 12, margin: "4px 5px" }}>
-                    {err}
-                  </p>
-                )}
-                <div className="send-enquiry">
-                  <p className="site-form-privacy-notice" style={{ color: "#fff" }}>
-                    {SITE_INFO.name} will only use these details to reply to your
-                    enquiry. <Link href="/privacy-policy">Privacy policy</Link>
-                  </p>
-                  <button type="submit" className="btn">
-                    Send Enquiry
-                  </button>
-                </div>
-              </form>
-            )}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export default function SeoLandingPage({ sections }: { sections: SeoSection[] }) {
-  return (
-    <div>
-      {sections.map((sec) => {
-        if (sec.type === "contactform" && sec.layout === "layout3") {
-          return <LandingHeroForm key={sec.id} section={sec} />;
-        }
-
-        if (
-          sec.type === "textimage" &&
-          (sec.layout === "layout1" || sec.layout === "layout2")
-        ) {
-          return (
-            <section
-              key={sec.id}
-              className={`site-section js-animate page-section section-textimage section-textimage-${sec.layout}`}
-              style={{ background: sec.background || "#FFF" }}
-            >
-              <div className="two-columns">
-                <div className="col content">
-                  <div
-                    className="site-section-item-input"
-                    dangerouslySetInnerHTML={{
-                      __html: (sec.content.heading as string) || "",
-                    }}
-                  />
-                  <div className="p-margin">
-                    <div
-                      className="site-section-item-input justify-text"
-                      dangerouslySetInnerHTML={{
-                        __html: (sec.content.content as string) || "",
-                      }}
-                    />
-                  </div>
-                </div>
-                <div className="col">
-                  <div className="responsive-image">
-                    <img
-                      src={
-                        (sec.content.image as string) || SITE_INFO.heroImageUrl
-                      }
-                      alt={
-                        (sec.content.imgAltText as string) || "Framing example"
-                      }
-                      loading="lazy"
-                    />
-                  </div>
-                </div>
-              </div>
-            </section>
-          );
-        }
-
-        if (sec.type === "contactbar" && sec.layout === "layout1") {
-          return (
-            <section
-              key={sec.id}
-              className="site-section js-animate page-section section-contactbar layout-layout1"
-              style={{ background: sec.background || "#404040" }}
-            >
-              <div className="section-contactbar-layout1">
-                <div className="contact-bar-wrapper">
-                  <div className="contact-options">
-                    <div className="site-section-item-input">
-                      <h3>Contact Us Today!</h3>
-                    </div>
-                    <div className="contact-triangle" />
-                  </div>
-                  <div className="contact-options">
-                    <div className="align-center">
-                      <Mail className="sprite" size={32} strokeWidth={1.75} />
-                      <a
-                        href={`mailto:${SITE_INFO.email}`}
-                        className="site-section-item-input"
-                      >
-                        {SITE_INFO.email}
-                      </a>
-                    </div>
-                  </div>
-                  <div className="contact-options">
-                    <Phone className="sprite" size={32} strokeWidth={1.75} />
-                    <a
-                      href={`tel:${SITE_INFO.phone}`}
-                      className="site-section-item-input"
-                    >
-                      {SITE_INFO.phone}
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </section>
-          );
-        }
-
-        if (sec.type === "accordion") {
-          return <FaqAccordion key={sec.id} section={sec} />;
-        }
-
-        if (sec.type === "gallery" && sec.layout === "layout2") {
-          return <GalleryLayout2 key={sec.id} section={sec} />;
-        }
-
-        if (sec.type === "textblock") {
-          return (
-            <section
-              key={sec.id}
-              className="site-section js-animate page-section section-textblock"
-              style={{ background: sec.background || "#ffffff" }}
-            >
-              <div className="container">
-                <div className="section-textblock-layout1">
-                  <div
-                    className="site-section-item-input"
-                    dangerouslySetInnerHTML={{
-                      __html: (sec.content.content as string) || "",
-                    }}
-                  />
-                </div>
-              </div>
-            </section>
-          );
-        }
-
-        if (sec.type === "contactform" && sec.layout === "layout1") {
-          return (
-            <DarkBottomForm
-              key={sec.id}
-              background={sec.background || "#303030"}
-            />
-          );
-        }
-
-        return null;
-      })}
-    </div>
+    </>
   );
 }
