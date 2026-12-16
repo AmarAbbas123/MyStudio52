@@ -69,10 +69,11 @@ export const SITE_INFO = {
 
 export const NAV_LINKS: NavItem[] = [
   { label: "Home", href: "/" },
-  { label: "Our Work", href: "/our-work" },
   { label: "About Us", href: "/about-us" },
-  { label: "Contact", href: "/contact" },
+  { label: "Frames & Mirrors", href: "/frames-mirror" },
+  { label: "Our Work", href: "/our-work" },
   { label: "Services", href: "/services" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export const FOOTER_SEO_LINKS: NavItem[] = [

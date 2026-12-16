@@ -459,7 +459,7 @@ a {
   .site-nav-v2 .nav2-links {
     align-items: center;
     flex-direction: row;
-    gap: 36px;
+    gap: 24px;
     grid-column: 2;
     justify-self: center;
   }
@@ -468,6 +468,7 @@ a {
     border-bottom: 0;
     font-size: 14px;
     padding: 0;
+    white-space: nowrap;
   }
 
   .site-nav-v2 .nav2-link > .dynamic-link {
