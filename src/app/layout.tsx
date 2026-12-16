@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   description:
     "At Mystudio52 in Arbroath, we offer bespoke solutions in framing all types of art, including photographs, posters, original canvas oil paintings, needlework and football memorabilia.",
   icons: {
-    icon: SITE_INFO.heroImageUrl,
+    icon: SITE_INFO.logoUrl,
   },
   openGraph: {
     title: SITE_INFO.name,

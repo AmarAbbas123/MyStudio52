@@ -15,19 +15,13 @@ export default function Navbar() {
       <div className="nav2-inner">
         <div className="site-logo">
           <Link href="/" className="link" aria-label={SITE_INFO.name}>
-            <span
-              style={{
-                fontFamily: "var(--heading-font)",
-                fontSize: "24px",
-                fontWeight: 700,
-                letterSpacing: "0.04em",
-                color: "#000000",
-                lineHeight: 1,
-                display: "inline-block",
-              }}
-            >
-              {SITE_INFO.name}
-            </span>
+            <div className="responsive-image">
+              <img
+                src={SITE_INFO.logoUrl}
+                alt={`${SITE_INFO.name} logo`}
+                loading="eager"
+              />
+            </div>
           </Link>
         </div>
 

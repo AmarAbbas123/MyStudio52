@@ -8,18 +8,12 @@ export default function Footer() {
       <div className="footer2-inner">
         <div className="footer2-cols">
           <div className="footer2-brand">
-            <div
-              className="footer2-title"
-              style={{
-                fontFamily: "var(--heading-font)",
-                fontSize: "26px",
-                fontWeight: 600,
-                color: "#1b1b19",
-                lineHeight: 1.1,
-              }}
-            >
-              {SITE_INFO.name}
-            </div>
+            <img
+              src={SITE_INFO.logoSmallUrl}
+              alt={`${SITE_INFO.name} logo`}
+              className="footer2-logo"
+              loading="lazy"
+            />
             <div className="footer2-tagline">{SITE_INFO.tagline}</div>
           </div>
 

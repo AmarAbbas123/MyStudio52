@@ -3,7 +3,6 @@ import Link from "next/link";
 import { Award, Frame, ShieldCheck, Layers } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
 import CtaBand from "@/components/CtaBand";
-import ContactFormDark from "@/components/ContactFormDark";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -212,8 +211,6 @@ export default function AboutUsPage() {
         heading="Request a Framing Quote Today"
         subtext="Ready to frame your art & memories with care and precision? Get in touch for personalised advice or a framing quote. Our team at Mystudio52 is here to assist you every step of the way."
       />
-
-      <ContactFormDark />
     </>
   );
 }

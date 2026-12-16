@@ -54,10 +54,8 @@ export const SITE_INFO = {
   addressShort: "12 Princes St, Arbroath, United Kingdom",
   addressNote: "Mon 10am–2pm · Tue–Sat 10am–6pm",
   mapQuery: "12 Princes St, Arbroath, United Kingdom",
-  logoUrl:
-    "https://mystudio52.com/wp-content/uploads/2024/08/455716783_1098679788407377_1855168800942141422_n.jpg",
-  logoSmallUrl:
-    "https://mystudio52.com/wp-content/uploads/2024/08/455716783_1098679788407377_1855168800942141422_n.jpg",
+  logoUrl: "/images/mystudio52-logo.png",
+  logoSmallUrl: "/images/mystudio52-logo.png",
   heroImageUrl:
     "https://mystudio52.com/wp-content/uploads/2024/08/455716783_1098679788407377_1855168800942141422_n.jpg",
   whyChooseUsImageUrl:
