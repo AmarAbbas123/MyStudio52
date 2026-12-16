@@ -1812,12 +1812,19 @@ a {
   border: 1px solid rgba(0, 0, 0, 0.1);
   border-radius: 0;
   color: #252525;
-  font-family: var(--body-font);
+  font-family: var(--heading-font);
   font-size: 16px;
   margin: 0;
   outline: none;
   padding: 14px 8px;
   width: 100%;
+}
+
+.dynamic-form-fields .dynamic-form-field input::placeholder,
+.dynamic-form-fields .dynamic-form-field textarea::placeholder,
+.cf6-captcha input::placeholder {
+  color: #757575;
+  opacity: 1;
 }
 
 .dynamic-form-fields .dynamic-form-field textarea {
@@ -1830,6 +1837,7 @@ a {
 }
 
 .dynamic-form-fields .input-icon-wrapper .input-icon {
+  color: #252525;
   height: 16px;
   left: 14px;
   opacity: 0.3;
@@ -1846,9 +1854,11 @@ a {
 }
 
 .dynamic-form-fields .field-label {
-  color: rgba(0, 0, 0, 0.5);
+  color: #252525;
   display: block;
+  font-family: var(--heading-font);
   font-size: 13px;
+  font-weight: 400;
   margin-bottom: 4px;
 }
 
@@ -1936,9 +1946,11 @@ a {
 }
 
 .cf6-captcha .field-label {
-  color: rgba(0, 0, 0, 0.5);
+  color: #252525;
   display: block;
+  font-family: var(--heading-font);
   font-size: 13px;
+  font-weight: 400;
   margin-bottom: 4px;
 }
 
@@ -1947,6 +1959,7 @@ a {
   border: 1px solid rgba(0, 0, 0, 0.1);
   border-radius: 0;
   color: #252525;
+  font-family: var(--heading-font);
   font-size: 16px;
   max-width: none;
   outline: none;
@@ -1955,7 +1968,7 @@ a {
 }
 
 .site-form-privacy-notice {
-  color: #6b655c;
+  color: #252525;
   font-size: 12px;
   line-height: 1.5;
   margin: 4px 0 12px;
@@ -2113,6 +2126,7 @@ a {
   color: #1b1b19;
   font-size: 19px;
   font-weight: 600;
+  text-decoration: none;
 }
 
 .cf6-card-note {
@@ -2122,9 +2136,8 @@ a {
 
 .cf6-map {
   height: 260px;
-  margin-top: 16px;
+  margin-top: 12px;
   overflow: hidden;
-  border: 1px solid #e8e4dc;
 }
 
 .cf6-map iframe {
