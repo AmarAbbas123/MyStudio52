@@ -181,60 +181,11 @@ export default function ServiceDetailView({
         </div>
       </section>
 
-      {/* Service FAQs (#f4f3f0 -> #ffffff clean bordered accordion) */}
+      {/* Other Framing Services Links (#ffffff) */}
       <section
-        className="site-section js-animate page-section seo-faq-band"
+        className="site-section js-animate page-section section-servicesimages-layout5"
         style={{ background: "#ffffff" }}
       >
-        <div className="seo-faq-inner">
-          <div className="seo-faq-head">
-            <div className="rev3-eyebrow-row">
-              <span className="rev3-line" />
-              <div className="rev3-eyebrow site-section-item-input">FAQs</div>
-              <span className="rev3-line" />
-            </div>
-            <div className="rev3-heading site-section-item-input">
-              <h2>Common Questions</h2>
-            </div>
-          </div>
-
-          <div className="seo-faq-list items-wrapper">
-            {detail.faqs.map((faq, idx) => {
-              const isOpen = openFaq === idx;
-              return (
-                <div
-                  key={faq.question}
-                  className={`seo-faq-card list-group-item js-animate ${
-                    isOpen ? "is-open" : ""
-                  }`}
-                >
-                  <button
-                    type="button"
-                    className="seo-faq-trigger"
-                    aria-expanded={isOpen}
-                    onClick={() => setOpenFaq(isOpen ? null : idx)}
-                  >
-                    <span className="seo-faq-q">{faq.question}</span>
-                    <ChevronDown
-                      size={18}
-                      strokeWidth={1.75}
-                      className="seo-faq-chev"
-                    />
-                  </button>
-                  {isOpen && (
-                    <div className="seo-faq-answer">
-                      <p>{faq.answer}</p>
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Other Framing Services Links */}
-      <section className="site-section js-animate page-section section-servicesimages-layout5">
         <div className="services5">
           <div className="services5-head">
             <div className="services5-head-text">
@@ -268,9 +219,62 @@ export default function ServiceDetailView({
                 href={other.link}
                 className="seo-other-link list-group-item js-animate"
               >
-                {other.title} →
+                <span>{other.title}</span>
+                <span aria-hidden="true">→</span>
               </Link>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Service FAQs (#f4f3f0 editorial accordion matching all pages) */}
+      <section className="site-section js-animate page-section seo-faq-band">
+        <div className="seo-band-inner">
+          <div className="rev3-head">
+            <div className="rev3-eyebrow-row">
+              <span className="rev3-line" />
+              <div className="rev3-eyebrow site-section-item-input">FAQs</div>
+              <span className="rev3-line" />
+            </div>
+            <div className="rev3-heading site-section-item-input">
+              <h2>Common Questions</h2>
+            </div>
+          </div>
+
+          <div className="seo-faq-list items-wrapper">
+            {detail.faqs.map((faq, idx) => {
+              const isOpen = openFaq === idx;
+              return (
+                <div
+                  key={faq.question}
+                  className={`seo-faq-card list-group-item js-animate ${
+                    isOpen ? "is-open" : ""
+                  }`}
+                >
+                  <button
+                    type="button"
+                    className="seo-faq-trigger"
+                    aria-expanded={isOpen}
+                    onClick={() => setOpenFaq(isOpen ? null : idx)}
+                  >
+                    <span className="seo-faq-num">
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                    <span className="seo-faq-q">{faq.question}</span>
+                    <ChevronDown
+                      size={20}
+                      strokeWidth={1.75}
+                      className="seo-faq-chev"
+                    />
+                  </button>
+                  {isOpen && (
+                    <div className="seo-faq-body">
+                      <p>{faq.answer}</p>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
