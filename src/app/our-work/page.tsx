@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import PageHeader from "@/components/PageHeader";
 import BentoGallery from "@/components/BentoGallery";
+import SocialIconsBar from "@/components/SocialIconsBar";
 import CtaBand from "@/components/CtaBand";
 import { SITE_INFO } from "@/data/siteData";
 
 export const metadata: Metadata = {
   title: "Our Work",
   description:
-    "Explore Mystudio52's portfolio of bespoke picture framing projects, memorabilia, needlework, prints, and archival canvas frames.",
+    "Browse through a variety of our framing projects at Mystudio52 to get a glimpse of the different types of frames we offer.",
 };
 
 export default function OurWorkPage() {
@@ -15,8 +16,8 @@ export default function OurWorkPage() {
     <>
       <PageHeader
         eyebrow="Our Work"
-        title="Bespoke Framing Showcase"
-        lead="Explore our collection of bespoke picture framing projects at Mystudio52, showcasing over 8 years of craftsmanship and museum-standard presentation."
+        title="Explore Our Frame Work in Detail"
+        lead="Browse through a variety of our framing projects to get a glimpse of the different types of frames we offer. From artwork to photographs, we take pride in providing quality framing solutions that enhance and protect your precious memories. Take a look and find the perfect framing inspiration for your cherished pieces."
       />
       <section className="site-section js-animate section-hero-layout1">
         <div className="active-slide">
@@ -24,19 +25,20 @@ export default function OurWorkPage() {
             <div className="hero-image">
               <img
                 src={SITE_INFO.galleryHeroImageUrl}
-                alt="Mystudio52 bespoke framed artwork showcase"
+                alt="Explore Our Frame Work in Detail at Mystudio52"
                 loading="eager"
               />
             </div>
             <div className="hero-content">
               <div>
                 <div className="hero-text">
-                  <h1>Framing Artwork &amp; Memorabilia With Care.</h1>
+                  <h1>Explore Our Frame Work in Detail</h1>
                 </div>
                 <div className="hero-text delayed">
                   <h2>
-                    Photographs, posters, original oils, needlework, and signed
-                    jerseys — framed to conservation and museum standards.
+                    Quality framing solutions that enhance and protect your
+                    precious memories — find the perfect inspiration for your
+                    cherished pieces.
                   </h2>
                 </div>
               </div>
@@ -46,9 +48,10 @@ export default function OurWorkPage() {
       </section>
       <BentoGallery />
       <CtaBand
-        heading="Ready to Transform Your Art?"
-        subtext="Contact us today to discuss your framing needs and see how Mystudio52 can help."
+        heading="Follow Our Instagram · @Mystudio52"
+        subtext="Stay up-to-date with our latest framing projects and explore an ever-growing collection of our work on Instagram. Discover a diverse array of beautifully framed artworks, photographs, and more."
       />
+      <SocialIconsBar />
     </>
   );
 }
