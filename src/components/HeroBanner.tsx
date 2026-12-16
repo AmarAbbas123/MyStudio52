@@ -27,7 +27,7 @@ export default function HeroBanner() {
                 </div>
 
                 <div className="hero-heading site-section-item-input">
-                  <h1 style={{ fontSize: "clamp(38px, 4.8vw, 66px)" }}>
+                  <h1>
                     Framing and Protecting your Treasured Artwork &amp; Memories
                   </h1>
                 </div>
