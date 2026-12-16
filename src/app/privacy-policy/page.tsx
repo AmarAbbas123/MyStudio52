@@ -6,14 +6,14 @@ import { SITE_INFO } from "@/data/siteData";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "Privacy Policy for Team Valley Picture Framing.",
+  description: "Privacy Policy for Mystudio52.",
 };
 
 const POLICY_SECTIONS = [
   {
     number: "01",
     title: "Our Commitment to Your Privacy",
-    body: "At Team Valley Picture Framing, we are committed to protecting your privacy. This policy outlines how we collect, use, and safeguard your personal information when you engage with our services. We ensure that any data collected is handled responsibly and in accordance with applicable data protection laws.",
+    body: "At Mystudio52, we are committed to protecting your privacy. This policy outlines how we collect, use, and safeguard your personal information when you engage with our services. We ensure that any data collected is handled responsibly and in accordance with applicable data protection laws.",
   },
   {
     number: "02",
@@ -38,7 +38,7 @@ export default function PrivacyPolicyPage() {
       <PageHeader
         eyebrow="Legal & Data Protection"
         title="Privacy Policy"
-        lead="How Team Valley Picture Framing collects, uses, and safeguards your personal information."
+        lead={`How ${SITE_INFO.name} collects, uses, and safeguards your personal information.`}
       />
 
       <section className="site-section js-animate page-section privacy-editorial">
@@ -62,10 +62,10 @@ export default function PrivacyPolicyPage() {
           <div className="privacy-contact-box">
             <div>
               <div className="privacy-contact-eyebrow">Questions about privacy?</div>
-              <h3>Contact Team Valley Picture Framing</h3>
+              <h3>Contact {SITE_INFO.name}</h3>
               <p>
                 {SITE_INFO.address} ·{" "}
-                <a href={`tel:${SITE_INFO.phone}`}>{SITE_INFO.phone}</a> ·{" "}
+                <a href={`tel:${SITE_INFO.phoneHref}`}>{SITE_INFO.phone}</a> ·{" "}
                 <a href={`mailto:${SITE_INFO.email}`}>{SITE_INFO.email}</a>
               </p>
             </div>
@@ -82,7 +82,7 @@ export default function PrivacyPolicyPage() {
 
       <CtaBand
         heading="Ready to Transform Your Art?"
-        subtext="Contact our Gateshead workshop today to discuss your bespoke framing, mounting, or canvas stretching project."
+        subtext="Contact our Arbroath workshop today to discuss your bespoke framing, mount board cutting, or canvas stretching project."
       />
     </>
   );
