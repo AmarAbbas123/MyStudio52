@@ -69,7 +69,7 @@ export const SITE_INFO = {
 
 export const NAV_LINKS: NavItem[] = [
   { label: "Home", href: "/" },
-  { label: "Gallery", href: "/gallery" },
+  { label: "Our Work", href: "/our-work" },
   { label: "About Us", href: "/about-us" },
   { label: "Contact", href: "/contact" },
   { label: "Services", href: "/services" },
@@ -255,6 +255,118 @@ export const ART_FOR_SALE: ArtForSaleItem[] = [
 ];
 
 export const REVIEWS: ReviewItem[] = generatedData.reviews as ReviewItem[];
-export const GALLERY_ITEMS: GalleryItem[] =
-  generatedData.galleryItems as GalleryItem[];
+export const GALLERY_ITEMS: GalleryItem[] = [
+  {
+    id: "mystudio52-work-01",
+    src: "https://mystudio52.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-24-at-8.55.36-PM.jpeg",
+    alt: "Mystudio52 bespoke framed artwork 1",
+    caption: "Bespoke Picture Framing — Mystudio52",
+    category: "Our Work",
+  },
+  {
+    id: "mystudio52-work-02",
+    src: "https://mystudio52.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-24-at-8.55.36-PM-1.jpeg",
+    alt: "Mystudio52 bespoke framed artwork 2",
+    caption: "Bespoke Picture Framing — Mystudio52",
+    category: "Our Work",
+  },
+  {
+    id: "mystudio52-work-03",
+    src: "https://mystudio52.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-24-at-8.55.35-PM.jpeg",
+    alt: "Mystudio52 bespoke framed artwork 3",
+    caption: "Bespoke Picture Framing — Mystudio52",
+    category: "Our Work",
+  },
+  {
+    id: "mystudio52-work-04",
+    src: "https://mystudio52.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-24-at-8.55.35-PM-2.jpeg",
+    alt: "Mystudio52 bespoke framed artwork 4",
+    caption: "Bespoke Picture Framing — Mystudio52",
+    category: "Our Work",
+  },
+  {
+    id: "mystudio52-work-05",
+    src: "https://mystudio52.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-24-at-8.55.35-PM-1.jpeg",
+    alt: "Mystudio52 bespoke framed artwork 5",
+    caption: "Bespoke Picture Framing — Mystudio52",
+    category: "Our Work",
+  },
+  {
+    id: "mystudio52-work-06",
+    src: "https://mystudio52.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-24-at-8.55.34-PM.jpeg",
+    alt: "Mystudio52 bespoke framed artwork 6",
+    caption: "Bespoke Picture Framing — Mystudio52",
+    category: "Our Work",
+  },
+  {
+    id: "mystudio52-work-07",
+    src: "https://mystudio52.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-24-at-8.55.34-PM-1.jpeg",
+    alt: "Mystudio52 bespoke framed artwork 7",
+    caption: "Bespoke Picture Framing — Mystudio52",
+    category: "Our Work",
+  },
+  {
+    id: "mystudio52-work-08",
+    src: "https://mystudio52.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-24-at-8.55.33-PM.jpeg",
+    alt: "Mystudio52 bespoke framed artwork 8",
+    caption: "Bespoke Picture Framing — Mystudio52",
+    category: "Our Work",
+  },
+  {
+    id: "mystudio52-work-09",
+    src: "https://mystudio52.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-24-at-8.55.33-PM-1.jpeg",
+    alt: "Mystudio52 bespoke framed artwork 9",
+    caption: "Bespoke Picture Framing — Mystudio52",
+    category: "Our Work",
+  },
+  {
+    id: "mystudio52-work-10",
+    src: "https://mystudio52.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-24-at-8.55.32-PM.jpeg",
+    alt: "Mystudio52 bespoke framed artwork 10",
+    caption: "Bespoke Picture Framing — Mystudio52",
+    category: "Our Work",
+  },
+  {
+    id: "mystudio52-work-11",
+    src: "https://mystudio52.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-24-at-8.55.32-PM-1.jpeg",
+    alt: "Mystudio52 bespoke framed artwork 11",
+    caption: "Bespoke Picture Framing — Mystudio52",
+    category: "Our Work",
+  },
+  {
+    id: "mystudio52-work-12",
+    src: "https://mystudio52.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-24-at-8.55.31-PM.jpeg",
+    alt: "Mystudio52 bespoke framed artwork 12",
+    caption: "Bespoke Picture Framing — Mystudio52",
+    category: "Our Work",
+  },
+  {
+    id: "mystudio52-work-13",
+    src: "https://mystudio52.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-24-at-8.55.31-PM-1.jpeg",
+    alt: "Mystudio52 bespoke framed artwork 13",
+    caption: "Bespoke Picture Framing — Mystudio52",
+    category: "Our Work",
+  },
+  {
+    id: "mystudio52-work-14",
+    src: "https://mystudio52.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-24-at-8.55.30-PM.jpeg",
+    alt: "Mystudio52 bespoke framed artwork 14",
+    caption: "Bespoke Picture Framing — Mystudio52",
+    category: "Our Work",
+  },
+  {
+    id: "mystudio52-work-15",
+    src: "https://mystudio52.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-24-at-8.55.30-PM-1.jpeg",
+    alt: "Mystudio52 bespoke framed artwork 15",
+    caption: "Bespoke Picture Framing — Mystudio52",
+    category: "Our Work",
+  },
+  {
+    id: "mystudio52-work-16",
+    src: "https://mystudio52.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-24-at-8.55.37-PM.jpeg",
+    alt: "Mystudio52 bespoke framed artwork 16",
+    caption: "Bespoke Picture Framing — Mystudio52",
+    category: "Our Work",
+  },
+];
 export const SEO_PAGES = generatedData.seoPages;

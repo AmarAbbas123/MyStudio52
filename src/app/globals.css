@@ -2351,6 +2351,7 @@ a {
 
 .gal5-grid-items {
   display: grid;
+  grid-auto-flow: dense;
   grid-auto-rows: 200px;
   grid-template-columns: repeat(2, 1fr);
   gap: 14px;

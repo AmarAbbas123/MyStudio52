@@ -84,7 +84,7 @@ export default function ArtForSaleSection() {
 
         <div className="rev3-cta list-group-item js-animate">
           <Link
-            href="/gallery"
+            href="/our-work"
             className="te-button"
             style={{
               background: "transparent",

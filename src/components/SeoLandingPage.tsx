@@ -108,7 +108,7 @@ export default function SeoLandingPage({ sections }: { sections: SeoSection[] })
                         Get in touch
                       </Link>
                       <Link
-                        href="/gallery"
+                        href="/our-work"
                         className="te-button"
                         style={{
                           background: "transparent",
@@ -116,7 +116,7 @@ export default function SeoLandingPage({ sections }: { sections: SeoSection[] })
                           border: "1px solid #ffffff",
                         }}
                       >
-                        View Gallery
+                        View Our Work
                       </Link>
                     </div>
                   </div>
@@ -298,7 +298,7 @@ export default function SeoLandingPage({ sections }: { sections: SeoSection[] })
               </div>
               <div className="services5-btn-wrap">
                 <Link
-                  href="/gallery"
+                  href="/our-work"
                   className="te-button"
                   style={{
                     background: "transparent",
@@ -306,7 +306,7 @@ export default function SeoLandingPage({ sections }: { sections: SeoSection[] })
                     border: "1px solid #1B1B19",
                   }}
                 >
-                  View Full Gallery
+                  View Our Work
                 </Link>
               </div>
             </div>
