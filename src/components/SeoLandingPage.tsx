@@ -6,7 +6,6 @@ import { Award, ChevronDown, ChevronLeft, ChevronRight, Mail, MapPin, Phone, X }
 import { HERO_TRUST_AVATARS, SITE_INFO } from "@/data/siteData";
 import { StarRow } from "./Icons";
 import ContactBarStrip from "./ContactBarStrip";
-import ContactFormDark from "./ContactFormDark";
 
 interface SeoSection {
   id: string;
@@ -469,9 +468,6 @@ export default function SeoLandingPage({ sections }: { sections: SeoSection[] })
           </div>
         </div>
       </section>
-
-      {/* 8. Dark Contact Form Band (#211F1C) matching homepage */}
-      <ContactFormDark />
 
       {/* Lightbox Modal for gallery preview */}
       {lightboxIdx !== null && (

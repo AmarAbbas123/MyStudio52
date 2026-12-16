@@ -10,7 +10,6 @@ import {
 } from "@/data/siteData";
 import PageHeader from "./PageHeader";
 import CtaBand from "./CtaBand";
-import ContactFormDark from "./ContactFormDark";
 import { ServiceGlyph } from "./Icons";
 
 export default function ServiceDetailView({
@@ -283,8 +282,6 @@ export default function ServiceDetailView({
         heading="Request a Framing Quote Today"
         subtext="Bring your project to 12 Princes St, Arbroath for personalised advice, or send us a message to get started."
       />
-
-      <ContactFormDark />
     </>
   );
 }
