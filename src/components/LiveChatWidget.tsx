@@ -1,0 +1,209 @@
+"use client";
+
+import { useState, useEffect, FormEvent } from "react";
+import { MessageCircle, X, Send, CheckCircle2 } from "lucide-react";
+
+export default function LiveChatWidget() {
+  const [open, setOpen] = useState(false);
+  const [showIntro, setShowIntro] = useState(false);
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [message, setMessage] = useState("");
+  const [captcha, setCaptcha] = useState("");
+  const [error, setError] = useState("");
+  const [sent, setSent] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setShowIntro(true);
+    }, 1200);
+    return () => clearTimeout(timer);
+  }, []);
+
+  function handleSubmit(e: FormEvent) {
+    e.preventDefault();
+    if (captcha.trim() !== "11") {
+      setError("Please answer the quick spam check correctly (7 + 4 = 11).");
+      return;
+    }
+    setError("");
+    setSent(true);
+  }
+
+  return (
+    <div className="site-livechat">
+      {open && (
+        <div className="slc-panel" role="dialog" aria-label="Live chat">
+          <div className="slc-header">
+            <div className="slc-heading">
+              <div className="slc-title">Chat with us</div>
+              <div className="slc-sub">We usually reply within a few minutes</div>
+            </div>
+            <button
+              type="button"
+              aria-label="Close chat"
+              className="slc-close"
+              onClick={() => setOpen(false)}
+            >
+              <X size={20} />
+            </button>
+          </div>
+
+          <div className="slc-body">
+            {sent ? (
+              <div className="slc-sent" style={{ textAlign: "center", padding: "14px 0" }}>
+                <div
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    width: 52,
+                    height: 52,
+                    borderRadius: "50%",
+                    background: "rgba(0,0,0,0.06)",
+                    marginBottom: 12,
+                  }}
+                >
+                  <CheckCircle2 size={28} color="#000" />
+                </div>
+                <p style={{ color: "#1b1b19", fontWeight: 600, marginBottom: 6 }}>
+                  Message received!
+                </p>
+                <p style={{ color: "#6b655c", fontSize: 14 }}>
+                  Thanks for contacting Team Valley Picture Framing. We&apos;ll be
+                  in touch shortly.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSent(false);
+                    setName("");
+                    setEmail("");
+                    setPhone("");
+                    setMessage("");
+                    setCaptcha("");
+                  }}
+                  style={{
+                    marginTop: 14,
+                    background: "transparent",
+                    border: "1px solid #1b1b19",
+                    padding: "8px 16px",
+                    fontSize: 12,
+                    cursor: "pointer",
+                  }}
+                >
+                  Send another message
+                </button>
+              </div>
+            ) : (
+              <form className="slc-form" onSubmit={handleSubmit}>
+                <div>
+                  <label className="field-label">Your name</label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="Your name"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                  />
+                </div>
+                <div>
+                  <label className="field-label">Email</label>
+                  <input
+                    type="email"
+                    required
+                    placeholder="you@email.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                  />
+                </div>
+                <div>
+                  <label className="field-label">Phone</label>
+                  <input
+                    type="tel"
+                    placeholder="Your phone number"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                  />
+                </div>
+                <div>
+                  <label className="field-label">Message</label>
+                  <textarea
+                    required
+                    placeholder="How can we help?"
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                  />
+                </div>
+                <div>
+                  <label className="field-label">Quick spam check</label>
+                  <input
+                    type="number"
+                    required
+                    placeholder="What is 7 + 4?"
+                    value={captcha}
+                    onChange={(e) => setCaptcha(e.target.value)}
+                  />
+                </div>
+                {error && (
+                  <p style={{ color: "#b91c1c", fontSize: 12, margin: 0 }}>
+                    {error}
+                  </p>
+                )}
+                <button type="submit" className="slc-submit">
+                  Send message
+                  <Send size={15} />
+                </button>
+              </form>
+            )}
+          </div>
+        </div>
+      )}
+
+      {!open && showIntro && (
+        <div
+          className="slc-intro"
+          role="button"
+          tabIndex={0}
+          onClick={() => {
+            setShowIntro(false);
+            setOpen(true);
+          }}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              setShowIntro(false);
+              setOpen(true);
+            }
+          }}
+        >
+          <span className="slc-intro-text">Got a question? 👋</span>
+          <button
+            type="button"
+            className="slc-intro-close"
+            aria-label="Dismiss chat prompt"
+            onClick={(e) => {
+              e.stopPropagation();
+              setShowIntro(false);
+            }}
+          >
+            <X size={12} />
+          </button>
+        </div>
+      )}
+
+      <button
+        type="button"
+        aria-label={open ? "Close live chat" : "Open live chat"}
+        className={`slc-bubble ${open ? "slc-bubble-open" : ""}`}
+        onClick={() => {
+          setShowIntro(false);
+          setOpen((v) => !v);
+        }}
+      >
+        {!open && <span className="slc-pulse" />}
+        <MessageCircle size={26} style={{ position: "relative", zIndex: 1 }} />
+      </button>
+    </div>
+  );
+}
