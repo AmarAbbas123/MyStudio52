@@ -321,7 +321,7 @@ a {
 
 .site-nav-v2 .site-logo img {
   height: auto;
-  max-height: 52px;
+  max-height: 44px;
   max-width: 100%;
   object-fit: contain;
   width: auto;
@@ -440,7 +440,7 @@ a {
   }
 
   .site-nav-v2 .site-logo img {
-    height: 60px;
+    height: 48px;
     max-height: none;
     object-position: 0;
   }
