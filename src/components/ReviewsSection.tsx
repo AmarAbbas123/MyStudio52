@@ -77,7 +77,7 @@ export function ReviewsGridSection({
         </div>
 
         {showCta && (
-          <div className="rev3-cta">
+          <div className="rev3-cta list-group-item js-animate">
             <Link
               href="/reviews"
               className="te-button"

@@ -5,8 +5,8 @@ export default function ContactBarStrip() {
   return (
     <section className="site-section js-animate page-section section-contactbar layout-layout5">
       <div className="section-contactbar-layout5">
-        <div className="cb5-strip">
-          <div className="cb5-item">
+        <div className="cb5-strip items-wrapper">
+          <div className="cb5-item list-group-item js-animate">
             <PhoneCall size={26} strokeWidth={1.6} className="cb5-ico" />
             <div className="cb5-detail">
               <div className="site-section-item-input cb5-label">Call us</div>
@@ -18,7 +18,7 @@ export default function ContactBarStrip() {
             </div>
           </div>
 
-          <div className="cb5-item">
+          <div className="cb5-item list-group-item js-animate">
             <Mail size={26} strokeWidth={1.6} className="cb5-ico" />
             <div className="cb5-detail">
               <div className="site-section-item-input cb5-label">Email us</div>
@@ -28,7 +28,7 @@ export default function ContactBarStrip() {
             </div>
           </div>
 
-          <div className="cb5-item">
+          <div className="cb5-item list-group-item js-animate">
             <MapPin size={26} strokeWidth={1.6} className="cb5-ico" />
             <div className="cb5-detail">
               <div className="site-section-item-input cb5-label">Visit us</div>

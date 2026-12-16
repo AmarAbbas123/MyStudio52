@@ -16,7 +16,7 @@ export default function ServicesGrid() {
             </div>
           </div>
 
-          <div className="services5-btn-wrap">
+          <div className="services5-btn-wrap site-section-item-input">
             <Link
               href="/services"
               className="te-button"

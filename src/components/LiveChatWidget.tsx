@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, FormEvent } from "react";
-import { MessageCircle, X, Send, CheckCircle2 } from "lucide-react";
+import { MessageCircle, X, Send, CheckCircle2, User, Mail, Phone } from "lucide-react";
 
 export default function LiveChatWidget() {
   const [open, setOpen] = useState(false);
@@ -20,6 +20,15 @@ export default function LiveChatWidget() {
     }, 1200);
     return () => clearTimeout(timer);
   }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
 
   function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -54,6 +63,7 @@ export default function LiveChatWidget() {
             {sent ? (
               <div className="slc-sent" style={{ textAlign: "center", padding: "14px 0" }}>
                 <div
+                  className="slc-sent-tick"
                   style={{
                     display: "inline-flex",
                     alignItems: "center",
@@ -98,45 +108,65 @@ export default function LiveChatWidget() {
               </div>
             ) : (
               <form className="slc-form" onSubmit={handleSubmit}>
-                <div>
-                  <label className="field-label">Your name</label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="Your name"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                  />
+                <div className="dynamic-form-fields">
+                  <div className="dynamic-form-field field-type-text">
+                    <label className="field-label">
+                      Your name<span className="required-marker">*</span>
+                    </label>
+                    <div className="input-icon-wrapper">
+                      <User className="input-icon" size={16} strokeWidth={1.75} aria-hidden="true" />
+                      <input
+                        type="text"
+                        required
+                        className="has-icon"
+                        placeholder="Your name"
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                      />
+                    </div>
+                  </div>
+                  <div className="dynamic-form-field field-type-email">
+                    <label className="field-label">
+                      Email<span className="required-marker">*</span>
+                    </label>
+                    <div className="input-icon-wrapper">
+                      <Mail className="input-icon" size={16} strokeWidth={1.75} aria-hidden="true" />
+                      <input
+                        type="email"
+                        required
+                        className="has-icon"
+                        placeholder="you@email.com"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                      />
+                    </div>
+                  </div>
+                  <div className="dynamic-form-field field-type-phone">
+                    <label className="field-label">Phone</label>
+                    <div className="input-icon-wrapper">
+                      <Phone className="input-icon" size={16} strokeWidth={1.75} aria-hidden="true" />
+                      <input
+                        type="tel"
+                        className="has-icon"
+                        placeholder="Your phone number"
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
+                      />
+                    </div>
+                  </div>
+                  <div className="dynamic-form-field field-type-textarea">
+                    <label className="field-label">
+                      Message<span className="required-marker">*</span>
+                    </label>
+                    <textarea
+                      required
+                      placeholder="How can we help?"
+                      value={message}
+                      onChange={(e) => setMessage(e.target.value)}
+                    />
+                  </div>
                 </div>
-                <div>
-                  <label className="field-label">Email</label>
-                  <input
-                    type="email"
-                    required
-                    placeholder="you@email.com"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                  />
-                </div>
-                <div>
-                  <label className="field-label">Phone</label>
-                  <input
-                    type="tel"
-                    placeholder="Your phone number"
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                  />
-                </div>
-                <div>
-                  <label className="field-label">Message</label>
-                  <textarea
-                    required
-                    placeholder="How can we help?"
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                  />
-                </div>
-                <div>
+                <div className="slc-captcha">
                   <label className="field-label">Quick spam check</label>
                   <input
                     type="number"

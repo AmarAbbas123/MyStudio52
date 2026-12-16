@@ -45,8 +45,8 @@ export default function ContactFormDark() {
               </p>
             </div>
 
-            <div className="cf5-methods">
-              <div className="cf5-method">
+            <div className="cf5-methods items-wrapper">
+              <div className="cf5-method list-group-item js-animate">
                 <span className="cf5-method-ico">
                   <Phone size={18} strokeWidth={1.75} />
                 </span>
@@ -61,7 +61,7 @@ export default function ContactFormDark() {
                 </span>
               </div>
 
-              <div className="cf5-method">
+              <div className="cf5-method list-group-item js-animate">
                 <span className="cf5-method-ico">
                   <Mail size={18} strokeWidth={1.75} />
                 </span>
@@ -76,7 +76,7 @@ export default function ContactFormDark() {
                 </span>
               </div>
 
-              <div className="cf5-method">
+              <div className="cf5-method list-group-item js-animate">
                 <span className="cf5-method-ico">
                   <MapPin size={18} strokeWidth={1.75} />
                 </span>
@@ -90,7 +90,7 @@ export default function ContactFormDark() {
             </div>
           </div>
 
-          <div className="cf5-form-wrap">
+          <div className="cf5-form-wrap list-group-item js-animate">
             {sent ? (
               <div style={{ padding: "24px 0", textAlign: "center" }}>
                 <CheckCircle2

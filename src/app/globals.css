@@ -71,6 +71,22 @@ body {
   transform: none;
 }
 
+.anim-ready .hero-banner-content .hero-eyebrow {
+  transition-delay: 0.04s;
+}
+.anim-ready .hero-banner-content .hero-heading {
+  transition-delay: 0.12s;
+}
+.anim-ready .hero-banner-content .hero-sub {
+  transition-delay: 0.2s;
+}
+.anim-ready .hero-banner-content .hero-banner-buttons {
+  transition-delay: 0.28s;
+}
+.anim-ready .hero-banner-content .hero-banner-trust {
+  transition-delay: 0.36s;
+}
+
 .anim-ready .list-group-item {
   opacity: 0;
   transform: translateY(24px);
@@ -3188,6 +3204,10 @@ a {
   border-radius: 16px;
   bottom: 94px;
   box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 116px);
+  max-height: calc(100dvh - 116px);
   max-width: calc(100vw - 44px);
   overflow: hidden;
   position: fixed;
@@ -3267,9 +3287,10 @@ a {
   background: #000000;
   color: #ffffff;
   display: flex;
+  flex-shrink: 0;
   gap: 10px;
   justify-content: space-between;
-  padding: 18px 20px;
+  padding: 16px 18px;
 }
 
 .site-livechat .slc-title {
@@ -3291,18 +3312,38 @@ a {
   color: #ffffff;
   cursor: pointer;
   flex: none;
+  line-height: 0;
   opacity: 0.85;
   padding: 2px;
+  transition: opacity 0.15s ease;
+}
+
+.site-livechat .slc-close:hover {
+  opacity: 1;
 }
 
 .site-livechat .slc-body {
-  padding: 18px 20px 20px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px 18px 18px;
 }
 
 .site-livechat .slc-form {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 9px;
+}
+
+.site-livechat .slc-form .dynamic-form-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.site-livechat .slc-form .dynamic-form-fields .dynamic-form-field {
+  margin-bottom: 0;
 }
 
 .site-livechat .slc-form .field-label {
@@ -3310,7 +3351,11 @@ a {
   display: block;
   font-size: 11px;
   font-weight: 600;
-  margin-bottom: 5px;
+  margin-bottom: 4px;
+}
+
+.site-livechat .slc-form .required-marker {
+  display: none;
 }
 
 .site-livechat .slc-form input,
@@ -3320,13 +3365,32 @@ a {
   border-radius: 10px;
   color: #1b1b19;
   font-size: 14px;
+  margin: 0;
   outline: none;
-  padding: 11px 13px;
+  padding: 10px 12px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
   width: 100%;
 }
 
+.site-livechat .slc-form input:focus,
+.site-livechat .slc-form textarea:focus {
+  border-color: #000000;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.06);
+}
+
+.site-livechat .slc-form .dynamic-form-fields .input-icon-wrapper .input-icon {
+  color: #1b1b19;
+  left: 12px;
+  opacity: 0.38;
+}
+
+.site-livechat .slc-form .dynamic-form-fields .input-icon-wrapper input.has-icon {
+  padding-left: 38px;
+}
+
 .site-livechat .slc-form textarea {
-  min-height: 84px;
+  line-height: 1.5;
+  min-height: 70px;
   resize: vertical;
 }
 
@@ -3342,7 +3406,12 @@ a {
   font-weight: 600;
   gap: 8px;
   justify-content: center;
-  margin-top: 4px;
-  padding: 13px 18px;
+  margin-top: 2px;
+  padding: 12px 18px;
+  transition: filter 0.2s ease;
   width: 100%;
+}
+
+.site-livechat .slc-submit:hover {
+  filter: brightness(0.92);
 }

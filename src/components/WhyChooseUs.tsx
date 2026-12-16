@@ -29,7 +29,7 @@ export default function WhyChooseUs() {
     <section className="site-section js-animate page-section section-textimage-layout4">
       <div className="wcu">
         <div className="wcu-grid">
-          <div className="wcu-media">
+          <div className="wcu-media list-group-item js-animate">
             <div className="wcu-frame">
               <img
                 src={SITE_INFO.whyChooseUsImageUrl}
@@ -69,11 +69,11 @@ export default function WhyChooseUs() {
               </p>
             </div>
 
-            <div className="wcu-features">
+            <div className="wcu-features items-wrapper">
               {FEATURES.map((feat) => {
                 const Icon = feat.icon;
                 return (
-                  <div key={feat.title} className="wcu-feature">
+                  <div key={feat.title} className="wcu-feature list-group-item js-animate">
                     <span className="wcu-feature-ico">
                       <Icon size={24} strokeWidth={1.6} />
                     </span>
@@ -86,16 +86,16 @@ export default function WhyChooseUs() {
               })}
             </div>
 
-            <div className="wcu-stats">
-              <div className="wcu-stat">
+            <div className="wcu-stats items-wrapper">
+              <div className="wcu-stat list-group-item js-animate">
                 <div className="wcu-stat-num site-section-item-input">100%</div>
                 <div className="wcu-stat-label site-section-item-input">Would recommend</div>
               </div>
-              <div className="wcu-stat">
+              <div className="wcu-stat list-group-item js-animate">
                 <div className="wcu-stat-num site-section-item-input">5★</div>
                 <div className="wcu-stat-label site-section-item-input">Customer rated</div>
               </div>
-              <div className="wcu-stat">
+              <div className="wcu-stat list-group-item js-animate">
                 <div className="wcu-stat-num site-section-item-input">Local</div>
                 <div className="wcu-stat-label site-section-item-input">&amp; independent</div>
               </div>

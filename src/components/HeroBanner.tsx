@@ -40,7 +40,7 @@ export default function HeroBanner() {
                   </p>
                 </div>
 
-                <div className="hero-banner-buttons">
+                <div className="hero-banner-buttons site-section-item-input">
                   <div className="wbs-row">
                     <Link
                       href="/contact"
@@ -63,7 +63,7 @@ export default function HeroBanner() {
                   </div>
                 </div>
 
-                <div className="hero-banner-trust">
+                <div className="hero-banner-trust site-section-item-input">
                   <div className="hero-avatars">
                     {HERO_TRUST_AVATARS.map((person) => (
                       <img
