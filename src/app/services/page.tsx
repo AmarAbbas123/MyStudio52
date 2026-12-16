@@ -6,7 +6,7 @@ import CtaBand from "@/components/CtaBand";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Explore our range of bespoke framing services tailored to your needs: Custom Framing, Art Mounting, Canvas Stretching, Ready-Made Frames, and Matting Services.",
+    "Explore Mystudio52 bespoke framing services in Arbroath: Traditional & Contemporary Framing, Mount Board Cutting, Canvas Stretched, Turnaround, and Bespoke Memorabilia & Art.",
 };
 
 export default function ServicesPage() {

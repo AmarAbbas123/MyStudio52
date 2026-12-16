@@ -48,7 +48,18 @@ export default function ServicesAlternating() {
                       ))}
                     </ul>
                   </div>
-                  <div className="srow-cta">
+                  <div className="srow-cta" style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
+                    <Link
+                      href={service.link}
+                      className="te-button"
+                      style={{
+                        background: "#000000",
+                        color: "#ffffff",
+                        border: "1px solid #000000",
+                      }}
+                    >
+                      View Details
+                    </Link>
                     <Link
                       href="/contact"
                       className="te-button"
