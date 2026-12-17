@@ -4,6 +4,7 @@ import { useState, FormEvent } from "react";
 import Link from "next/link";
 import { Phone, Mail, MapPin, Send, CheckCircle2 } from "lucide-react";
 import { SITE_INFO } from "@/data/siteData";
+import { submitEnquiry } from "@/lib/submitEnquiry";
 
 export default function ContactFormDark() {
   const [name, setName] = useState("");
@@ -12,15 +13,29 @@ export default function ContactFormDark() {
   const [message, setMessage] = useState("");
   const [captcha, setCaptcha] = useState("");
   const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
 
-  function handleSubmit(e: FormEvent) {
+  async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     if (captcha.trim() !== "11") {
       setError("Please answer the spam check correctly (1 + 10 = 11).");
       return;
     }
     setError("");
+    setSubmitting(true);
+    const result = await submitEnquiry({
+      source: "Home Enquiry Form",
+      name,
+      email,
+      phone,
+      message,
+    });
+    setSubmitting(false);
+    if (!result.ok) {
+      setError(result.error);
+      return;
+    }
     setSent(true);
   }
 
@@ -195,8 +210,12 @@ export default function ContactFormDark() {
                   enquiry. <Link href="/privacy-policy">Privacy policy</Link>
                 </p>
 
-                <button type="submit" className="cf5-submit">
-                  Send my request
+                <button
+                  type="submit"
+                  className="cf5-submit"
+                  disabled={submitting}
+                >
+                  {submitting ? "Sending..." : "Send my request"}
                   <Send size={16} />
                 </button>
               </form>

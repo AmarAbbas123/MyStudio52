@@ -2,6 +2,7 @@
 
 import { useState, useEffect, FormEvent } from "react";
 import { MessageCircle, X, Send, CheckCircle2, User, Mail, Phone } from "lucide-react";
+import { submitEnquiry } from "@/lib/submitEnquiry";
 
 export default function LiveChatWidget() {
   const [open, setOpen] = useState(false);
@@ -12,6 +13,7 @@ export default function LiveChatWidget() {
   const [message, setMessage] = useState("");
   const [captcha, setCaptcha] = useState("");
   const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
 
   useEffect(() => {
@@ -30,13 +32,26 @@ export default function LiveChatWidget() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
-  function handleSubmit(e: FormEvent) {
+  async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     if (captcha.trim() !== "11") {
       setError("Please answer the quick spam check correctly (7 + 4 = 11).");
       return;
     }
     setError("");
+    setSubmitting(true);
+    const result = await submitEnquiry({
+      source: "Live Chat Widget",
+      name,
+      email,
+      phone,
+      message,
+    });
+    setSubmitting(false);
+    if (!result.ok) {
+      setError(result.error);
+      return;
+    }
     setSent(true);
   }
 
@@ -181,8 +196,8 @@ export default function LiveChatWidget() {
                     {error}
                   </p>
                 )}
-                <button type="submit" className="slc-submit">
-                  Send message
+                <button type="submit" className="slc-submit" disabled={submitting}>
+                  {submitting ? "Sending..." : "Send message"}
                   <Send size={15} />
                 </button>
               </form>

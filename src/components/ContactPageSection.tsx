@@ -4,6 +4,7 @@ import { useState, FormEvent } from "react";
 import Link from "next/link";
 import { Phone, Mail, MapPin, Send, CheckCircle2, User } from "lucide-react";
 import { SITE_INFO } from "@/data/siteData";
+import { submitEnquiry } from "@/lib/submitEnquiry";
 
 export default function ContactPageSection() {
   const [name, setName] = useState("");
@@ -12,15 +13,29 @@ export default function ContactPageSection() {
   const [message, setMessage] = useState("");
   const [captcha, setCaptcha] = useState("");
   const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
 
-  function handleSubmit(e: FormEvent) {
+  async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     if (captcha.trim() !== "8") {
       setError("Please answer the quick spam check correctly (4 + 4 = 8).");
       return;
     }
     setError("");
+    setSubmitting(true);
+    const result = await submitEnquiry({
+      source: "Contact Page Form",
+      name,
+      email,
+      phone,
+      message,
+    });
+    setSubmitting(false);
+    if (!result.ok) {
+      setError(result.error);
+      return;
+    }
     setSent(true);
   }
 
@@ -233,9 +248,10 @@ export default function ContactPageSection() {
                 <button
                   type="submit"
                   className="cf6-submit"
+                  disabled={submitting}
                   style={{ background: "#000000" }}
                 >
-                  Send my request
+                  {submitting ? "Sending..." : "Send my request"}
                   <Send size={16} />
                 </button>
               </form>
