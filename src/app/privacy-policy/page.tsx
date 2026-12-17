@@ -65,7 +65,14 @@ export default function PrivacyPolicyPage() {
               <h3>Contact {SITE_INFO.name}</h3>
               <p>
                 {SITE_INFO.address} ·{" "}
-                <a href={`tel:${SITE_INFO.phoneHref}`}>{SITE_INFO.phone}</a> ·{" "}
+                <a
+                  href={SITE_INFO.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {SITE_INFO.phone}
+                </a>{" "}
+                ·{" "}
                 <a href={`mailto:${SITE_INFO.email}`}>{SITE_INFO.email}</a>
               </p>
             </div>

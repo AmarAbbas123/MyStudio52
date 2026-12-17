@@ -78,7 +78,9 @@ export default function Navbar() {
           </div>
 
           <a
-            href={`tel:${SITE_INFO.phoneHref}`}
+            href={SITE_INFO.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="nav2-cta nav2-phone"
             onClick={() => setMenuOpen(false)}
           >
@@ -88,9 +90,11 @@ export default function Navbar() {
         </div>
 
         <a
-          href={`tel:${SITE_INFO.phoneHref}`}
+          href={SITE_INFO.whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
           className="nav2-mobile-phone"
-          aria-label={`Call ${SITE_INFO.phone}`}
+          aria-label={`WhatsApp ${SITE_INFO.phone}`}
         >
           <Phone size={24} fill="currentColor" strokeWidth={1.5} />
         </a>

@@ -11,7 +11,11 @@ export default function ContactBarStrip() {
             <div className="cb5-detail">
               <div className="site-section-item-input cb5-label">Call us</div>
               <div className="site-section-item-input cb5-value">
-                <a href={`tel:${SITE_INFO.phoneHref}`}>
+                <a
+                  href={SITE_INFO.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   {SITE_INFO.phoneDashed}
                 </a>
               </div>

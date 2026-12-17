@@ -441,7 +441,13 @@ export default function SeoLandingPage({ sections }: { sections: SeoSection[] })
                 <ul className="seo-aside-contact">
                   <li>
                     <Phone size={16} />
-                    <a href={`tel:${SITE_INFO.phone}`}>{SITE_INFO.phone}</a>
+                    <a
+                      href={SITE_INFO.whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {SITE_INFO.phone}
+                    </a>
                   </li>
                   <li>
                     <Mail size={16} />

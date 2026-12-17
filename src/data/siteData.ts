@@ -48,6 +48,7 @@ export const SITE_INFO = {
   phone: "+44 7531 906141",
   phoneDashed: "+44 7531 906141",
   phoneHref: "+447531906141",
+  whatsappUrl: "https://wa.me/447531906141",
   altPhone: "+44 7531 906141",
   email: "dnkirk01@gmail.com",
   address: "12 Princes St, Arbroath, United Kingdom",

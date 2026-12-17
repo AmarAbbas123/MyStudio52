@@ -51,7 +51,11 @@ export default function Footer() {
             <h5 className="footer2-heading">Get in touch</h5>
             <ul>
               <li>
-                <a href={`tel:${SITE_INFO.phoneHref}`}>
+                <a
+                  href={SITE_INFO.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   <Phone size={15} color="#9a9387" strokeWidth={1.75} />
                   <span>{SITE_INFO.phone}</span>
                 </a>

@@ -69,7 +69,9 @@ export default function ContactFormDark() {
                 <span className="cf5-method-detail">
                   <span className="cf5-method-label">Call</span>
                   <a
-                    href={`tel:${SITE_INFO.phoneHref}`}
+                    href={SITE_INFO.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="cf5-method-value"
                   >
                     {SITE_INFO.phone}

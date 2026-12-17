@@ -31,7 +31,9 @@ export default function CtaBand({
                 Get in touch
               </Link>
               <a
-                href={`tel:${SITE_INFO.phoneHref}`}
+                href={SITE_INFO.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="te-button"
                 style={{
                   background: "transparent",

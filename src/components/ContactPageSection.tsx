@@ -62,7 +62,9 @@ export default function ContactPageSection() {
                 <div className="cf6-card-body">
                   <span className="cf6-card-label">Call us</span>
                   <a
-                    href={`tel:${SITE_INFO.phoneHref}`}
+                    href={SITE_INFO.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="cf6-card-value"
                   >
                     <p>{SITE_INFO.phone}</p>
